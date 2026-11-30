@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Climate-Tray",
+  "version": "2.0.0",
+  "identifier": "io.github.climatetray.desktop",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Climate-Tray",
+        "width": 400,
+        "height": 620,
+        "resizable": false,
+        "decorations": false,
+        "visible": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true,
+        "center": true,
+        "shadow": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Mitsubishi-Klimageräte aus dem Tray steuern",
+    "longDescription": "Climate-Tray zeigt den Zustand von Mitsubishi-Electric-Klimageräten im Infobereich bzw. in der Menüleiste und schaltet sie über den M-NET-Zentralcontroller – einzeln oder per Preset.",
+    "copyright": "© 2015–2018 Manfred Hantschel, © 2026 Lukas – GPL-3.0-or-later",
+    "license": "GPL-3.0-or-later",
+    "licenseFile": "../COPYING",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": {
+        "languages": ["German", "English"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+name: Build Climate-Tray
+
+# Baut Installer für Windows, macOS (Universal: Intel + Apple Silicon) und Linux.
+# Start: Tag „v*“ pushen (z. B. v2.0.0) oder manuell unter „Actions“ → „Run workflow“.
+# Ergebnis: ein Release-Entwurf auf GitHub mit allen Installern.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: ""
+          - platform: macos-latest
+            args: "--target universal-apple-darwin"
+          - platform: ubuntu-22.04
+            args: ""
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Linux-Abhängigkeiten
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev patchelf
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Tauri-CLI installieren
+        run: npm ci || npm install
+
+      - name: Tests
+        working-directory: src-tauri
+        run: cargo test --lib
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Climate-Tray v__VERSION__"
+          releaseBody: "Installer für Windows (.msi/.exe), macOS (.dmg, Universal) und Linux (.deb/.rpm/.AppImage)."
+          releaseDraft: true
+          args: ${{ matrix.args }}
