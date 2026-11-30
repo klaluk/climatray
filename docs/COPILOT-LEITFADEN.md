@@ -11,6 +11,19 @@ Es gibt drei Wege – je nachdem, ob du selbst mitprogrammieren oder nur Aufgabe
 
 ---
 
+## ⚡ Schnellstart: Auftrag-Datei an Copilot geben
+
+[`COPILOT-AUFTRAG.md`](COPILOT-AUFTRAG.md) enthält **alles in einer Datei**: Rolle, Regeln, Spezifikation,
+Protokoll, Etappenplan und Test-Controller. Damit baut Copilot die App auch in einem leeren Projekt nach.
+
+1. VS Code (oder Codespace) öffnen, leeren Ordner bzw. dieses Repo öffnen.
+2. Copilot Chat → Modus **Agent**.
+3. Datei per 📎 anhängen und schreiben: **„Lies den angehängten Auftrag vollständig und beginne mit Etappe 1.“**
+4. Nach jeder Etappe prüfen und mit **„weiter“** fortsetzen.
+
+Auf github.com geht es auch: Issue anlegen, Inhalt der Datei als Beschreibung einfügen, **Copilot** zuweisen
+(dann ohne Stopps zwischen den Etappen – Ergebnis kommt als Pull Request).
+
 ## 🅰️ Coding Agent – Aufgaben per Issue vergeben
 
 1. **Issues → New issue → „✨ Neue Funktion“** (oder „🐞 Fehler“) ausfüllen.
