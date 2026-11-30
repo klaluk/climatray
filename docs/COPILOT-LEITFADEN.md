@@ -1,95 +1,83 @@
-# 🤖 Mit GitHub Copilot an Climate-Tray arbeiten
+# 🤖 Climate-Tray mit GitHub Copilot entwickeln
 
-Das Repo ist so vorbereitet, dass Copilot die Regeln, die Architektur und das Protokoll automatisch kennt.
-Es gibt drei Wege – je nachdem, ob du selbst mitprogrammieren oder nur Aufgaben vergeben willst.
+Das Repo ist für die agentischen Copilot-Varianten vorbereitet. Copilot liest Regeln, Architektur und
+Protokoll automatisch aus `AGENTS.md`, `.github/copilot-instructions.md` und `.github/instructions/`.
+Zusätzlich gibt es den eigenen Agenten **climate-tray** (`.github/agents/climate-tray.agent.md`).
 
-| Weg | Wo | Wofür | Ergebnis |
+| Weg | Wo | Wie du arbeitest | Ergebnis |
 |---|---|---|---|
-| **A · Coding Agent** | github.com | Aufgaben als Issue vergeben, Copilot arbeitet allein | Pull Request zum Prüfen |
-| **B · Codespace** | Browser | Mitprogrammieren ohne Installation, App im Browser ansehen | Commits im Repo |
-| **C · VS Code am Mac** | lokal | Volle Kontrolle, App direkt am Mac testen – auch mit der echten Anlage | Commits im Repo |
+| **A · Copilot CLI** | Terminal am Mac | im Dialog, Etappe für Etappe, App direkt am Mac testen | Commits im Repo |
+| **B · Coding Agent** | github.com | Auftrag abgeben, Copilot arbeitet allein in der Cloud | Pull Request zum Prüfen |
+
+`docs/COPILOT-AUFTRAG.md` ist der **Gesamtauftrag** zum Nachbauen: Rolle, Regeln, Spezifikation, Protokoll,
+Etappenplan und Test-Controller in einer Datei.
 
 ---
 
-## ⚡ Schnellstart: Auftrag-Datei an Copilot geben
+## 🅰️ Copilot CLI im Terminal
 
-[`COPILOT-AUFTRAG.md`](COPILOT-AUFTRAG.md) enthält **alles in einer Datei**: Rolle, Regeln, Spezifikation,
-Protokoll, Etappenplan und Test-Controller. Damit baut Copilot die App auch in einem leeren Projekt nach.
-
-1. VS Code (oder Codespace) öffnen, leeren Ordner bzw. dieses Repo öffnen.
-2. Copilot Chat → Modus **Agent**.
-3. Datei per 📎 anhängen und schreiben: **„Lies den angehängten Auftrag vollständig und beginne mit Etappe 1.“**
-4. Nach jeder Etappe prüfen und mit **„weiter“** fortsetzen.
-
-Auf github.com geht es auch: Issue anlegen, Inhalt der Datei als Beschreibung einfügen, **Copilot** zuweisen
-(dann ohne Stopps zwischen den Etappen – Ergebnis kommt als Pull Request).
-
-## 🅰️ Coding Agent – Aufgaben per Issue vergeben
-
-1. **Issues → New issue → „✨ Neue Funktion“** (oder „🐞 Fehler“) ausfüllen.
-2. Rechts bei **Assignees** auf **Copilot** klicken.
-3. Copilot startet im Hintergrund (Tab **Agents** bzw. 👀-Reaktion am Issue), richtet sich über
-   `.github/workflows/copilot-setup-steps.yml` Rust, Node und die Linux-Bibliotheken ein, baut, testet
-   und öffnet einen **Pull Request**.
-4. Im PR: Änderungen ansehen, bei Bedarf per Kommentar nachsteuern („@copilot bitte …“).
-5. Passt es → **Merge**. Dann **Actions → Build Climate-Tray → Run workflow** für neue Installer.
-
-> ℹ️ Voraussetzung: Copilot Pro/Pro+ (privat) bzw. eine Business-/Enterprise-Lizenz mit freigeschaltetem
-> Coding Agent. Den Agenten unter *Repository → Settings → Copilot* aktivieren, falls er nicht als Assignee erscheint.
-
-Fertige Issue-Ideen zum Kopieren: [`ROADMAP.md`](ROADMAP.md).
-
-## 🅱️ Codespace – im Browser entwickeln und die App „dort betreiben“
-
-1. Im Repo **Code → Codespaces → Create codespace on main**.
-2. Beim ersten Start installiert der Container alles automatisch (ca. 5–8 Minuten).
-3. Terminal 1: `npm run mock` (simulierter Controller).
-4. Terminal 2: `npm run dev` (App startet auf dem virtuellen Desktop).
-5. Tab **Ports** → Port **6080** öffnen → „Connect“ (kein Passwort): Du siehst den Linux-Desktop mit der App.
-   Gerät mit Controller-Adresse `127.0.0.1:8080`, Adresse `1` anlegen.
-6. Copilot Chat (Agent-Modus) ist im Codespace bereits installiert – siehe Prompt-Dateien unten.
-
-> ⚠️ Der Codespace läuft in der Cloud und erreicht **deine echte Klimaanlage nicht** – dort nur mit dem Mock testen.
-> Für die echte Anlage: Weg C oder die installierte App.
-
-## 🅲 VS Code am Mac
-
-Einmalig einrichten (Terminal):
+### Einmalig einrichten (Mac)
 
 ```bash
-xcode-select --install                                   # Apple-Entwicklerwerkzeuge
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh   # Rust
-brew install node                                        # oder Node von nodejs.org
+xcode-select --install                                          # Apple-Entwicklerwerkzeuge
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh  # Rust
+brew install node gh                                            # Node.js und GitHub-CLI
+npm install -g @github/copilot                                  # Copilot CLI
+gh auth login                                                   # bei GitHub anmelden
 git clone https://github.com/klaluk/climatray.git && cd climatray
 npm install
-npm run dev                                              # App startet in der Menüleiste
 ```
 
-In VS Code die Erweiterungen **GitHub Copilot Chat** und **rust-analyzer** installieren, Ordner öffnen,
-Copilot Chat auf **Agent** stellen.
+### Arbeiten
 
-## 💬 Vorbereitete Prompts (VS Code / Codespace)
+```bash
+cd climatray
+copilot
+```
 
-Im Copilot Chat `/` tippen und auswählen:
+Im Copilot-Prompt:
 
-| Prompt | Zweck |
-|---|---|
-| `/nachbauen` | Komplette App in Etappen aus der Spezifikation neu aufbauen (mit Stopp nach jeder Etappe) |
-| `/neue-funktion` | Funktion umsetzen: Plan → Backend → UI → Tests → Doku |
-| `/fehler-analysieren` | Log-Einträge einfügen, Ursache finden, ggf. beheben |
-| `/release` | Versionsnummer setzen, Changelog, Build anstoßen |
+1. `/agent` → **climate-tray** wählen.
+2. Komplett nachbauen:
+   `Lies @docs/COPILOT-AUFTRAG.md vollständig und beginne mit Etappe 1. Halte nach jeder Etappe an.`
+   Danach jeweils **„weiter“**.
+3. Oder eine einzelne Aufgabe:
+   `Setze die Roadmap-Idee „Zeitpläne für Presets“ aus @docs/ROADMAP.md um.`
+4. Ausprobieren in einem zweiten Terminal: `npm run mock` (Test-Controller), dann `npm run dev` (App startet in der Menüleiste).
+   Weil die CLI auf deinem Mac läuft, kannst du auch direkt mit deiner **echten Anlage** testen.
+5. Fertig? Copilot kann committen und pushen (`Committe und pushe die Änderungen`).
+   Längere Aufgaben gibst du mit `/delegate` an den Coding Agent in der Cloud ab.
 
-## 🧭 Was Copilot automatisch weiß
+## 🅱️ Coding Agent auf github.com
 
-| Datei | Inhalt |
-|---|---|
-| `AGENTS.md` | Befehle, Aufbau, verbindliche Regeln (wird von allen Copilot-Varianten gelesen) |
-| `.github/copilot-instructions.md` | Kontext, Arbeitsweise, Verbote |
-| `.github/instructions/*.instructions.md` | Regeln nur für Rust (`src-tauri/`) bzw. Oberfläche (`ui/`) |
-| `docs/SPEZIFIKATION.md` | Fachliche Spezifikation inkl. Abnahmekriterien |
-| `docs/PROTOKOLL-MNET.md` | Protokoll des Mitsubishi-Controllers |
+1. **github.com/copilot/agents** öffnen und das Repo **klaluk/climatray** wählen.
+2. Aufgabe eingeben, z. B.
+   `Setze docs/COPILOT-AUFTRAG.md um. Arbeite die Etappen der Reihe nach ab und liefere das Ergebnis als Pull Request.`
+   oder `Setze die Roadmap-Idee „Zeitpläne für Presets“ aus docs/ROADMAP.md um.`
+3. Alternativ: **Issues → New issue → „✨ Neue Funktion“** ausfüllen und bei **Assignees** **Copilot** wählen.
+4. Copilot richtet sich über `.github/workflows/copilot-setup-steps.yml` Rust, Node und die Linux-Bibliotheken ein,
+   baut, testet mit dem Test-Controller und öffnet einen **Pull Request**.
+5. Im PR prüfen und per Kommentar nachsteuern („@copilot bitte …“). Passt es → **Merge**.
+
+> ⚠️ Der Coding Agent läuft in der Cloud und erreicht deine Klimaanlage nicht – er testet nur mit dem Test-Controller.
+> Die echte Anlage testest du mit der installierten App oder über Weg A.
 
 ## 🚀 Neue Installer bauen
 
 **Actions → Build Climate-Tray → Run workflow** → nach ca. 15 Minuten unter **Releases** den Entwurf öffnen,
 Installer herunterladen oder **Publish release** klicken.
+
+## 🧭 Was Copilot automatisch weiß
+
+| Datei | Inhalt |
+|---|---|
+| `AGENTS.md` | Befehle, Aufbau, verbindliche Regeln |
+| `.github/copilot-instructions.md` | Kontext, Arbeitsweise, Verbote |
+| `.github/instructions/*.instructions.md` | Regeln nur für Rust (`src-tauri/`) bzw. Oberfläche (`ui/`) |
+| `.github/agents/climate-tray.agent.md` | Eigener Agent für dieses Projekt |
+| `docs/SPEZIFIKATION.md` · `docs/PROTOKOLL-MNET.md` | Fachliche Spezifikation · Controller-Protokoll |
+| `docs/COPILOT-AUFTRAG.md` | Gesamtauftrag zum Nachbauen |
+| `docs/ROADMAP.md` | Fertige Ideen für weitere Funktionen |
+
+> ℹ️ Voraussetzung ist ein Copilot-Abo mit Agent-Funktionen (Pro, Pro+, Business oder Enterprise).
+> Erscheint der Coding Agent nicht, unter *Repository → Settings → Copilot* aktivieren.

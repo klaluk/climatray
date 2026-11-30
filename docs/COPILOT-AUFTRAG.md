@@ -1,9 +1,15 @@
 # 🤖 Copilot-Auftrag: Climate-Tray 2 entwickeln
 
-> **So verwendest du diese Datei:** In VS Code (oder im Codespace) Copilot Chat öffnen, Modus **Agent** wählen,
-> diese Datei per Büroklammer 📎 bzw. Drag & Drop anhängen und schreiben:
-> **„Lies den angehängten Auftrag vollständig und beginne mit Etappe 1.“**
-> Copilot stoppt nach jeder Etappe – mit „weiter“ geht es zur nächsten.
+> **So verwendest du diese Datei mit Copilot**
+>
+> **Copilot CLI (Terminal):** Im Repo-Ordner `copilot` starten, mit `/agent` den Agenten **climate-tray** wählen und eingeben:
+> `Lies @docs/COPILOT-AUFTRAG.md vollständig und beginne mit Etappe 1. Halte nach jeder Etappe an.`
+>
+> **Copilot Coding Agent (github.com):** Auf github.com/copilot/agents das Repo `klaluk/climatray` wählen
+> (oder ein Issue anlegen und **Copilot** zuweisen) und schreiben:
+> `Setze docs/COPILOT-AUFTRAG.md um. Arbeite die Etappen der Reihe nach ab und liefere das Ergebnis als Pull Request.`
+>
+> In einem **leeren** Repo diese Datei vorher als `docs/COPILOT-AUFTRAG.md` hochladen.
 
 ---
 
@@ -18,7 +24,8 @@ Sie ersetzt die Java-App Climate-Tray 1.2.0 (© 2015–2018 Manfred Hantschel, G
 - **Design:** sanfte Pastelltöne mit Pastellblau als Leitfarbe, klar und modern, Emojis als Symbole.
 - **Lizenz:** GPL-3.0-or-later, Hinweis auf das Original in der App (Über-Box) und in `NOTICE.md`.
 
-Arbeite **in Etappen** (Kapitel 5). Nach jeder Etappe: kompilieren, testen, kurz berichten, **auf „weiter“ warten**.
+Arbeite **in Etappen** (Kapitel 5). Nach jeder Etappe: kompilieren, testen, kurz berichten und einen eigenen Commit anlegen.
+Im interaktiven Modus (Copilot CLI) danach **auf „weiter“ warten**; als Coding Agent ohne Pause bis zum Pull Request durcharbeiten.
 Wenn etwas in diesem Auftrag unklar ist, frag nach, statt zu raten – besonders beim Protokoll.
 
 ---

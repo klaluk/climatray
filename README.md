@@ -29,7 +29,7 @@ Die Innengeräte werden über ihre **M-NET-Adresse** angesprochen; die Gruppe er
 
 ## 🤖 Mit GitHub Copilot weiterentwickeln
 
-Das Repo ist für Copilot vorbereitet (`AGENTS.md`, Anweisungen, Prompts, Codespace, Issue-Vorlagen).
+Das Repo ist für Copilot CLI und den Copilot Coding Agent vorbereitet (`AGENTS.md`, Anweisungen, eigener Agent, Issue-Vorlagen).
 So geht's: **[docs/COPILOT-LEITFADEN.md](docs/COPILOT-LEITFADEN.md)** · Spezifikation: [docs/SPEZIFIKATION.md](docs/SPEZIFIKATION.md) · Ideen: [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ## 📦 Installer bauen – ohne lokale Toolchain (empfohlen)
