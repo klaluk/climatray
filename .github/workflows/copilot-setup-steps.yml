@@ -1,0 +1,47 @@
+name: "Copilot Setup Steps"
+
+# Bereitet die Umgebung für den Copilot Coding Agent vor (Rust, Node, Linux-Bibliotheken),
+# damit er Änderungen kompilieren und testen kann.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # Der Job MUSS „copilot-setup-steps“ heißen, sonst erkennt Copilot ihn nicht.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Linux-Bibliotheken für Tauri
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: npm-Pakete
+        run: npm ci
+
+      - name: Rust-Abhängigkeiten vorkompilieren
+        working-directory: src-tauri
+        run: cargo test --lib --no-run

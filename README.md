@@ -27,6 +27,11 @@ Die Innengeräte werden über ihre **M-NET-Adresse** angesprochen; die Gruppe er
 > ℹ️ Bei manchen Controllern (v. a. AE-200 mit neuerer Firmware) muss die XML-/Web-Schnittstelle
 > in den Controller-Einstellungen freigegeben sein. Lief die alte Java-App, funktioniert auch diese.
 
+## 🤖 Mit GitHub Copilot weiterentwickeln
+
+Das Repo ist für Copilot vorbereitet (`AGENTS.md`, Anweisungen, Prompts, Codespace, Issue-Vorlagen).
+So geht's: **[docs/COPILOT-LEITFADEN.md](docs/COPILOT-LEITFADEN.md)** · Spezifikation: [docs/SPEZIFIKATION.md](docs/SPEZIFIKATION.md) · Ideen: [docs/ROADMAP.md](docs/ROADMAP.md)
+
 ## 📦 Installer bauen – ohne lokale Toolchain (empfohlen)
 
 1. Diesen Ordner als **GitHub-Repository** hochladen (privat ist ok).

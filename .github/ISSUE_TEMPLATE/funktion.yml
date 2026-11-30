@@ -1,0 +1,38 @@
+name: "✨ Neue Funktion"
+description: "Idee oder Wunsch – kann direkt dem Copilot Coding Agent zugewiesen werden"
+title: "✨ "
+labels: ["funktion"]
+body:
+  - type: textarea
+    id: ziel
+    attributes:
+      label: Was soll die App können?
+      description: Aus Sicht des Benutzers, z. B. „Ich möchte Presets zu bestimmten Uhrzeiten automatisch auslösen.“
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details und Abnahmekriterien
+      description: Woran erkennst du, dass es fertig ist? Gern als Liste.
+      placeholder: |
+        - In den Optionen gibt es …
+        - Beim Klick auf … passiert …
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      multiple: true
+      options:
+        - Übersicht
+        - Presets
+        - Geräte
+        - Optionen
+        - Tray-Icon / Menü
+        - Protokoll / Controller
+        - Build / Installer
+  - type: markdown
+    attributes:
+      value: |
+        💡 **Für Copilot:** Halte dich an `AGENTS.md` und `docs/SPEZIFIKATION.md`, teste mit `npm run mock`,
+        ergänze Tests und aktualisiere die Spezifikation.

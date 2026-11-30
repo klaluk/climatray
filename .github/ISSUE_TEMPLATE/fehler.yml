@@ -1,0 +1,36 @@
+name: "🐞 Fehler"
+description: "Etwas funktioniert nicht wie erwartet"
+title: "🐞 "
+labels: ["fehler"]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hast du erwartet?
+  - type: textarea
+    id: log
+    attributes:
+      label: Log-Einträge
+      description: Aus dem 📜-Tab der App kopieren. **IP-Adressen gern unkenntlich machen.**
+      render: text
+  - type: input
+    id: controller
+    attributes:
+      label: Controller-Modell
+      placeholder: "z. B. AE-200E, AG-150A, G-50A"
+  - type: dropdown
+    id: system
+    attributes:
+      label: Betriebssystem
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
